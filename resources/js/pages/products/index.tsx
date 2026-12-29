@@ -1,4 +1,9 @@
-import { show, edit } from "@/actions/App/Http/Controllers/ProductController";
+import {
+    show,
+    edit,
+    create,
+    destroy
+} from "@/actions/App/Http/Controllers/ProductController";
 import { Link } from "@inertiajs/react";
 
 interface Product {
@@ -18,8 +23,15 @@ const Index = ({ products }: Props) => {
             <div className="w1/2 mx-auto text-center">
                 <h1 className="text-2xl bold">Products List</h1>
                 <hr />
-
-                <ul className="space-y-2">
+                <div className="mt-3">
+                    <Link
+                        href={create()}
+                        className="  py-2 px-2 border bg-blue-500/40 hover:bg-blue-500 rounded transition duration-300 "
+                    >
+                        Create Product
+                    </Link>
+                </div>
+                <ul className="space-y-2 mt-5">
                     {products.map((product) => (
                         <li className="py-3 bg-gray-50/20" key={product.id}>
                             <Link
@@ -40,11 +52,22 @@ const Index = ({ products }: Props) => {
                                 </div>
                                 <div className="">
                                     <Link
-                                        className="hover:text-blue-600 py-1 px-4 bg-slate-200 rounded-2xl"
-                                        href={edit.url(product.id)}
+                                        href={destroy(product.id)}
+                                        onBefore={() =>
+                                            confirm(
+                                                "Are you sure you want to delete this product?",
+                                            )
+                                        }
+                                        className="hover:text-blue-600 py-1 px-4 bg-slate-200 cursor-pointer rounded-2xl"
                                     >
                                         Delete
                                     </Link>
+                                    {/* <button
+                                        onClick={() => destroy(product.id)}
+                                        className="hover:text-blue-600 py-1 px-4 bg-slate-200 cursor-pointer rounded-2xl"
+                                    >
+                                        Delete
+                                    </button> */}
                                 </div>
                             </div>
                         </li>
